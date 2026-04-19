@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCI Reverse-Engineer Calculator — The CEO Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream:      #F5F0E8;
+    --cream-dark: #E8E2D6;
+    --gold:       #C9A252;
+    --black:      #1A1A1A;
+    --gray-dark:  #555555;
+    --gray-mid:   #848484;
+    --gray-light: #C4C4C4;
+    --white:      #FFFFFF;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--black);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .doc-header {
+    background: var(--black);
+    padding: 14px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .doc-header .brand  { color: var(--white); font-size: 9px; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; }
+  .doc-header .series { color: var(--gold);  font-size: 9px; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; }
+
+  /* ── HERO ── */
+  .hero { padding: 56px 48px 40px; }
+  .pillar-label { font-size: 9px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 400; line-height: 1.05; color: var(--black); }
+  .hero h1 em { font-style: italic; font-weight: 300; }
+  .hero-sub { font-size: 11px; letter-spacing: 0.14em; color: var(--gray-mid); margin-top: 14px; text-transform: uppercase; }
+  .gold-rule { height: 1px; background: var(--gold); width: 64px; margin-top: 20px; }
+
+  /* ── INTRO ── */
+  .intro { padding: 24px 48px 32px; max-width: 760px; }
+  .intro p { font-size: 13px; line-height: 1.75; color: var(--gray-dark); }
+
+  /* ── SECTION LABEL ── */
+  .section-label { padding: 0 48px; margin-bottom: 20px; display: flex; align-items: baseline; gap: 12px; }
+  .section-num  { font-size: 9px; font-weight: 600; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; }
+  .section-name { font-size: 9px; font-weight: 600; letter-spacing: 0.2em; color: var(--black); text-transform: uppercase; }
+
+  /* ── CALC GRID ── */
+  .calc-wrap { padding: 0 48px 40px; }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .calc-row {
+    display: contents;
+  }
+
+  .calc-label-cell,
+  .calc-input-cell {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--cream-dark);
+    display: flex;
+    align-items: center;
+  }
+
+  .calc-label-cell {
+    background: var(--black);
+    gap: 14px;
+  }
+
+  .step-letter {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    min-width: 18px;
+  }
+
+  .step-text {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+
+  .calc-input-cell {
+    background: var(--white);
+    border-left: 1px solid var(--cream-dark);
+  }
+
+  .calc-input-cell.output-cell {
+    background: var(--cream);
+  }
+
+  .input-prefix {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--gray-mid);
+    margin-right: 6px;
+    white-space: nowrap;
+  }
+
+  input[type="number"] {
+    flex: 1;
+    padding: 7px 10px;
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: 2px;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--black);
+    text-align: right;
+    -moz-appearance: textfield;
+    appearance: textfield;
+    transition: border-color 0.2s;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+  input[type="number"]:focus { outline: none; border-color: var(--gold); }
+
+  .output-val {
+    flex: 1;
+    text-align: right;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--gray-light);
+    transition: color 0.2s;
+    padding-right: 4px;
+  }
+  .output-val.active { color: var(--gold); }
+
+  .output-unit {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--gray-mid);
+    text-transform: uppercase;
+    margin-left: 8px;
+    white-space: nowrap;
+  }
+
+  /* divider row */
+  .calc-divider {
+    grid-column: 1 / -1;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+  }
+
+  /* ── SUMMARY BAR ── */
+  .summary {
+    margin: 0 48px 40px;
+    background: var(--black);
+    padding: 32px 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .summary-item .s-label { font-size: 9px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .summary-item .s-value { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 400; color: var(--white); line-height: 1; }
+  .summary-item .s-value.placeholder { color: var(--gray-mid); }
+  .summary-item .s-sub { font-size: 11px; color: var(--gray-mid); margin-top: 6px; }
+
+  /* ── CALLOUT ── */
+  .callout { margin: 0 48px 40px; border-left: 3px solid var(--gold); padding: 20px 24px; background: rgba(201,162,82,0.05); }
+  .callout-label { font-size: 9px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .callout p { font-size: 13px; line-height: 1.7; color: var(--gray-dark); }
+
+  /* ── FOOTER ── */
+  .doc-footer { border-top: 1px solid var(--cream-dark); padding: 14px 48px; display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+  .doc-footer span { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gray-mid); }
+
+  @media print {
+    .doc-header, .summary { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    input[type="number"] { border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <span class="brand">The Top Agent's Playbook · The CEO Blueprint</span>
+  <span class="series">Blueprint Series · Business Planning</span>
+</div>
+
+<div class="hero">
+  <div class="pillar-label">Pillar III: Scale Your Business</div>
+  <h1>GCI Reverse-Engineer <em>Calculator</em></h1>
+  <div class="hero-sub">Business Planning · Companion Tool · The CEO Blueprint</div>
+  <div class="gold-rule"></div>
+</div>
+
+<div class="intro">
+  <p>Start with your GCI goal and work backwards to your daily lead requirement. Most agents set a revenue target and never connect it to the daily actions that produce it. This calculator closes that gap. Enter your goal and your conversion rates — the math will tell you exactly what your day has to look like.</p>
+</div>
+
+<div class="section-label">
+  <span class="section-num">01</span>
+  <span class="section-name">Your Numbers</span>
+</div>
+
+<div class="calc-wrap">
+  <div class="calc-grid">
+
+    <!-- A: GCI Goal -->
+    <div class="calc-label-cell">
+      <span class="step-letter">A</span>
+      <span class="step-text">Annual GCI Goal</span>
+    </div>
+    <div class="calc-input-cell">
+      <span class="input-prefix">$</span>
+      <input type="number" id="inp-a" placeholder="300000" min="0" step="1000" oninput="recalc()">
+    </div>
+
+    <!-- B: Avg Commission -->
+    <div class="calc-label-cell">
+      <span class="step-letter">B</span>
+      <span class="step-text">Avg Commission Per Deal</span>
+    </div>
+    <div class="calc-input-cell">
+      <span class="input-prefix">$</span>
+      <input type="number" id="inp-b" placeholder="12000" min="0" step="500" oninput="recalc()">
+    </div>
+
+    <!-- C: Deals Needed (output) -->
+    <div class="calc-label-cell">
+      <span class="step-letter">C</span>
+      <span class="step-text">Deals Needed Per Year</span>
+    </div>
+    <div class="calc-input-cell output-cell">
+      <span class="output-val" id="out-c">—</span>
+      <span class="output-unit">deals / yr</span>
+    </div>
+
+    <div class="calc-divider"></div>
+
+    <!-- D: Lead-to-Appt -->
+    <div class="calc-label-cell">
+      <span class="step-letter">D</span>
+      <span class="step-text">Lead → Appointment Rate</span>
+    </div>
+    <div class="calc-input-cell">
+      <input type="number" id="inp-d" placeholder="20" min="0" max="100" step="1" oninput="recalc()">
+      <span class="input-prefix" style="margin-left:6px;margin-right:0;">%</span>
+    </div>
+
+    <!-- E: Appts Needed (output) -->
+    <div class="calc-label-cell">
+      <span class="step-letter">E</span>
+      <span class="step-text">Appointments Needed Per Year</span>
+    </div>
+    <div class="calc-input-cell output-cell">
+      <span class="output-val" id="out-e">—</span>
+      <span class="output-unit">appts / yr</span>
+    </div>
+
+    <div class="calc-divider"></div>
+
+    <!-- F: Appt-to-Contract -->
+    <div class="calc-label-cell">
+      <span class="step-letter">F</span>
+      <span class="step-text">Appointment → Contract Rate</span>
+    </div>
+    <div class="calc-input-cell">
+      <input type="number" id="inp-f" placeholder="40" min="0" max="100" step="1" oninput="recalc()">
+      <span class="input-prefix" style="margin-left:6px;margin-right:0;">%</span>
+    </div>
+
+    <!-- G: Contracts Needed (output) -->
+    <div class="calc-label-cell">
+      <span class="step-letter">G</span>
+      <span class="step-text">Contracts Needed Per Year</span>
+    </div>
+    <div class="calc-input-cell output-cell">
+      <span class="output-val" id="out-g">—</span>
+      <span class="output-unit">contracts / yr</span>
+    </div>
+
+    <div class="calc-divider"></div>
+
+    <!-- H: Contract-to-Close -->
+    <div class="calc-label-cell">
+      <span class="step-letter">H</span>
+      <span class="step-text">Contract → Close Rate</span>
+    </div>
+    <div class="calc-input-cell">
+      <input type="number" id="inp-h" placeholder="80" min="0" max="100" step="1" oninput="recalc()">
+      <span class="input-prefix" style="margin-left:6px;margin-right:0;">%</span>
+    </div>
+
+    <!-- I: Leads Needed (output) -->
+    <div class="calc-label-cell">
+      <span class="step-letter">I</span>
+      <span class="step-text">Total Leads Needed Per Year</span>
+    </div>
+    <div class="calc-input-cell output-cell">
+      <span class="output-val" id="out-i">—</span>
+      <span class="output-unit">leads / yr</span>
+    </div>
+
+  </div>
+</div>
+
+<div class="section-label">
+  <span class="section-num">02</span>
+  <span class="section-name">Your Daily Target</span>
+</div>
+
+<div class="summary">
+  <div class="summary-item">
+    <div class="s-label">Leads Per Month</div>
+    <div class="s-value placeholder" id="sum-monthly">—</div>
+    <div class="s-sub">to hit your GCI goal</div>
+  </div>
+  <div class="summary-item">
+    <div class="s-label">Leads Per Week</div>
+    <div class="s-value placeholder" id="sum-weekly">—</div>
+    <div class="s-sub">to hit your GCI goal</div>
+  </div>
+  <div class="summary-item">
+    <div class="s-label">Leads Per Day</div>
+    <div class="s-value placeholder" id="sum-daily">—</div>
+    <div class="s-sub">based on 250 working days</div>
+  </div>
+</div>
+
+<div class="callout">
+  <div class="callout-label">What to do with this</div>
+  <p>Your daily lead number is your non-negotiable. If you need 4 leads a day and you are generating 1, you don't have a goal problem — you have an activity problem. Use this number to set your prospecting blocks in the 90-Day Sprint and bring it to the AI Agent Accelerator in the Presence™ Community to build your lead source plan around it.</p>
+</div>
+
+<div class="doc-footer">
+  <span>Business Planning Blueprint · The CEO Blueprint</span>
+  <span>Luxury Presence · Blueprint Series</span>
+</div>
+
+<script>
+function fmt(n, decimals) {
+  if (!isFinite(n) || n <= 0) return '—';
+  return decimals
+    ? (Math.round(n * 10) / 10).toLocaleString()
+    : Math.round(n).toLocaleString();
+}
+
+function activate(id, val) {
+  const el = document.getElementById(id);
+  if (val === '—') {
+    el.textContent = '—';
+    el.classList.remove('active');
+    el.closest('.summary-item') && el.classList.add('placeholder');
+  } else {
+    el.textContent = val;
+    el.classList.add('active');
+    el.classList.remove('placeholder');
+  }
+}
+
+function setSummary(id, val) {
+  const el = document.getElementById(id);
+  if (val === '—') {
+    el.textContent = '—';
+    el.classList.add('placeholder');
+  } else {
+    el.textContent = val;
+    el.classList.remove('placeholder');
+  }
+}
+
+function recalc() {
+  const A = parseFloat(document.getElementById('inp-a').value) || 0;
+  const B = parseFloat(document.getElementById('inp-b').value) || 0;
+  const D = parseFloat(document.getElementById('inp-d').value) || 0;
+  const F = parseFloat(document.getElementById('inp-f').value) || 0;
+  const H = parseFloat(document.getElementById('inp-h').value) || 0;
+
+  const C = (A > 0 && B > 0) ? A / B : null;
+  const E = (C && D > 0) ? C / (D / 100) : null;
+  const G = (E && F > 0) ? E / (F / 100) : null;
+  const I = (G && H > 0) ? G / (H / 100) : null;
+
+  activate('out-c', C ? fmt(C, true) : '—');
+  activate('out-e', E ? fmt(E, true) : '—');
+  activate('out-g', G ? fmt(G, true) : '—');
+  activate('out-i', I ? fmt(I, true) : '—');
+
+  setSummary('sum-monthly', I ? fmt(I / 12, true)  : '—');
+  setSummary('sum-weekly',  I ? fmt(I / 52, true)  : '—');
+  setSummary('sum-daily',   I ? fmt(I / 250, true) : '—');
+}
+</script>
+</body>
+</html>

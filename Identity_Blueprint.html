@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Identity Blueprint — Luxury Presence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream:      #F5F0E8;
+    --cream-dark: #E8E2D6;
+    --gold:       #C9A252;
+    --black:      #1A1A1A;
+    --gray-dark:  #555555;
+    --gray-mid:   #848484;
+    --gray-light: #C4C4C4;
+    --white:      #FFFFFF;
+  }
+
+  body {
+    background: #D0CAC0;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 13px;
+    color: var(--black);
+  }
+
+  /* ── PAGE SHELL ── */
+  .page {
+    width: 816px;
+    min-height: 1056px;
+    background: var(--cream);
+    margin: 40px auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+  }
+
+  /* ── PAGE HEADER BAR ── */
+  .ph {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    border-bottom: none;
+  }
+  .ph-left, .ph-right {
+    font-size: 7.5px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+  }
+  .ph-left strong { color: var(--black); font-weight: 500; }
+
+  /* ── PAGE FOOTER BAR ── */
+  .pf {
+    border-top: 1px solid var(--cream-dark);
+    padding: 10px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+  }
+  .pf span {
+    font-size: 7.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+  }
+
+  /* ── CONTENT AREA ── */
+  .content { padding: 0 40px; flex: 1; }
+
+  /* ── GOLD RULE ── */
+  .gold-rule { height: 1px; background: var(--gold); }
+  .gold-rule-short { height: 1px; background: var(--gold); width: 56px; }
+
+  /* ── TYPOGRAPHY ── */
+  .pillar-tag {
+    font-size: 7.5px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .series-tag {
+    font-size: 7.5px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    text-align: right;
+  }
+
+  h1.display {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 68px;
+    font-weight: 400;
+    line-height: 0.95;
+    color: var(--black);
+  }
+  h1.display em { font-style: italic; font-weight: 300; }
+
+  .cover-subtitle {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--gray-mid);
+    text-transform: uppercase;
+    margin-top: 14px;
+  }
+
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.4;
+    color: var(--black);
+  }
+
+  /* ── START HERE BOX ── */
+  .start-box {
+    border-left: 3px solid var(--gold);
+    background: rgba(201,162,82,0.07);
+    padding: 18px 20px;
+    margin: 20px 0;
+  }
+  .start-box .start-label {
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .start-box p {
+    font-size: 11.5px;
+    line-height: 1.65;
+    color: var(--gray-dark);
+  }
+  .start-box .protip {
+    font-size: 10.5px;
+    color: var(--gray-mid);
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  /* ── TOC LIST ── */
+  .toc { margin: 24px 0; }
+  .toc-item {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .toc-num {
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    min-width: 18px;
+  }
+  .toc-title {
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+  .toc-desc {
+    font-size: 10.5px;
+    color: var(--gray-mid);
+    margin-left: auto;
+  }
+
+  /* ── SERIES FOOTER ── */
+  .series-line {
+    text-align: center;
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    color: var(--gray-mid);
+    text-transform: uppercase;
+    padding: 14px 0 4px;
+  }
+  .series-sub {
+    text-align: center;
+    font-size: 8px;
+    color: var(--gray-light);
+    padding-bottom: 0;
+    font-style: italic;
+  }
+
+  /* ── SECTION HEADER ── */
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 20px 0 6px;
+  }
+  .sec-num {
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .sec-title {
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--black);
+    text-transform: uppercase;
+  }
+  .sec-underline { height: 1px; background: var(--gold); width: 80px; margin-bottom: 10px; }
+
+  /* ── DIAGNOSTIC ── */
+  .diag-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13.5px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--black);
+    margin-bottom: 6px;
+  }
+  .diag-overwhelmed {
+    font-size: 9.5px;
+    font-weight: 500;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .q-block { margin-bottom: 16px; }
+  .q-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  .q-num {
+    font-size: 8px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    min-width: 20px;
+  }
+  .q-text {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--black);
+    line-height: 1.3;
+  }
+  .q-sub {
+    font-size: 10.5px;
+    color: var(--gray-dark);
+    margin: 2px 0 8px 30px;
+    line-height: 1.55;
+  }
+  .q-fields {
+    display: flex;
+    gap: 10px;
+    margin-left: 30px;
+    margin-bottom: 4px;
+  }
+  .q-field {
+    flex: 1;
+  }
+  .q-field-label {
+    font-size: 7.5px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    margin-bottom: 3px;
+  }
+  .q-field-box {
+    height: 28px;
+    border: 1px solid var(--cream-dark);
+    background: var(--white);
+    width: 100%;
+  }
+  .q-field-box.tall { height: 36px; }
+  .rate-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 30px;
+  }
+  .rate-box { width: 90px; height: 28px; border: 1px solid var(--cream-dark); background: var(--white); }
+  .rate-op { font-size: 12px; color: var(--gray-mid); }
+  .rate-label { font-size: 7.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-mid); }
+  .rate-pct { font-size: 13px; font-weight: 600; color: var(--black); }
+  .rate-avg { font-size: 8.5px; font-style: italic; color: var(--gray-mid); }
+
+  .checkbox-row {
+    display: flex;
+    gap: 16px;
+    margin-left: 30px;
+  }
+  .checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    color: var(--gray-dark);
+  }
+  .checkbox-sq {
+    width: 11px;
+    height: 11px;
+    border: 1px solid var(--gray-light);
+    flex-shrink: 0;
+  }
+
+  .table-2col {
+    width: 100%;
+    border-collapse: collapse;
+    margin-left: 30px;
+    width: calc(100% - 30px);
+    margin-bottom: 4px;
+  }
+  .table-2col th {
+    font-size: 7.5px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    text-align: left;
+    padding: 3px 6px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .table-2col td {
+    padding: 1px 6px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .table-2col .field-box {
+    height: 22px;
+    border: 1px solid var(--cream-dark);
+    background: var(--white);
+    width: 100%;
+  }
+
+  /* ── LEAD SOURCE TABLE ── */
+  .calc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 6px;
+  }
+  .calc-table thead tr { background: var(--black); }
+  .calc-table thead th {
+    padding: 8px 10px;
+    font-size: 7.5px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: left;
+  }
+  .calc-table thead th:first-child { color: var(--white); }
+  .calc-table tbody tr { border-bottom: 1px solid var(--cream-dark); }
+  .calc-table tbody td {
+    padding: 7px 10px;
+    font-size: 11px;
+    color: var(--gray-dark);
+  }
+  .calc-table .input-cell {
+    height: 22px;
+    width: 100%;
+    border: 1px solid var(--cream-dark);
+    background: var(--white);
+  }
+  .calc-note {
+    font-size: 9px;
+    font-style: italic;
+    color: var(--gray-mid);
+    margin: 4px 0 10px;
+  }
+
+  /* ── RECOMMENDED BOX ── */
+  .rec-box {
+    border-left: 3px solid var(--gold);
+    background: rgba(201,162,82,0.06);
+    padding: 14px 16px;
+    margin: 12px 0;
+  }
+  .rec-label {
+    font-size: 7.5px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .rec-box p {
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--gray-dark);
+  }
+
+  /* ── CALLOUT BOX (Team Leaders) ── */
+  .team-box {
+    border-left: 3px solid var(--gold);
+    background: rgba(201,162,82,0.06);
+    padding: 14px 16px;
+    margin-top: 16px;
+  }
+  .team-label {
+    font-size: 7.5px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .team-box p {
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--gray-dark);
+  }
+
+  /* ── FOLLOW-UP ARCH ── */
+  .arch-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--black);
+    margin-bottom: 12px;
+  }
+  .day-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--cream-dark);
+    padding: 8px 0 5px;
+    gap: 12px;
+  }
+  .day-label {
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--black);
+    min-width: 52px;
+  }
+  .day-text {
+    font-size: 11px;
+    color: var(--gray-dark);
+    line-height: 1.4;
+    flex: 1;
+  }
+  .day-tag {
+    font-size: 8px;
+    font-weight: 500;
+    color: var(--gray-mid);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  .day-sub {
+    font-size: 9.5px;
+    color: var(--gray-mid);
+    font-style: italic;
+    margin-left: 64px;
+    margin-top: 2px;
+    margin-bottom: 2px;
+  }
+
+  /* ── 90-DAY SPRINT ── */
+  .sprint-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--black);
+    margin-bottom: 14px;
+  }
+  .phase-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+  }
+  .phase-name {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+  .phase-weeks {
+    font-size: 8.5px;
+    color: var(--gray-mid);
+    letter-spacing: 0.08em;
+  }
+  .phase-sub {
+    font-size: 10.5px;
+    font-style: italic;
+    color: var(--gray-dark);
+    margin-bottom: 6px;
+  }
+  .checklist { list-style: none; padding: 0; margin-bottom: 6px; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 10.5px;
+    color: var(--gray-dark);
+    line-height: 1.45;
+    margin-bottom: 3px;
+  }
+  .checklist li::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--gray-light);
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .by-day {
+    font-size: 8.5px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2px;
+  }
+  .by-day-text { font-size: 10px; color: var(--gray-dark); margin-bottom: 2px; }
+  .running-behind { font-size: 9.5px; font-style: italic; color: var(--gray-mid); margin-bottom: 12px; }
+  .phase-divider { height: 1px; background: var(--cream-dark); margin: 10px 0; }
+
+  /* ── WEEKLY SCORECARD ── */
+  .scorecard-label {
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 14px 0 8px;
+  }
+  .scorecard-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .scorecard-table thead tr { background: var(--black); }
+  .scorecard-table thead th {
+    padding: 6px 8px;
+    font-size: 7.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: left;
+  }
+  .scorecard-table thead th:first-child { color: var(--white); }
+  .scorecard-table tbody tr { border-bottom: 1px solid var(--cream-dark); }
+  .scorecard-table tbody td {
+    padding: 6px 8px;
+    font-size: 10.5px;
+    color: var(--gray-dark);
+  }
+  .scorecard-table .s-box {
+    width: 32px;
+    height: 20px;
+    border: 1px solid var(--cream-dark);
+    background: var(--white);
+    display: inline-block;
+  }
+  .benchmark { font-size: 9px; font-style: italic; color: var(--gray-light); }
+  .takeaway-label { font-size: 8px; font-style: italic; color: var(--gray-light); margin-top: 6px; }
+  .takeaway-box {
+    width: 100%;
+    height: 32px;
+    border: 1px solid var(--cream-dark);
+    background: var(--white);
+    margin-top: 2px;
+  }
+
+  /* ── BRIDGE ── */
+  .bridge-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--black);
+    margin-bottom: 2px;
+  }
+  .bridge-subhead {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--black);
+    margin-bottom: 16px;
+  }
+  .bridge-body {
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: var(--gray-dark);
+    max-width: 580px;
+    margin-bottom: 20px;
+  }
+
+  .inside-label {
+    font-size: 7.5px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 24px;
+    margin-bottom: 20px;
+  }
+  .feature-item .f-title {
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .feature-item .f-body {
+    font-size: 10.5px;
+    line-height: 1.55;
+    color: var(--gray-dark);
+  }
+
+  .intel-box {
+    border-left: 3px solid var(--gold);
+    background: rgba(201,162,82,0.05);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .intel-label {
+    font-size: 7.5px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .intel-box p {
+    font-size: 11px;
+    line-height: 1.65;
+    color: var(--gray-dark);
+    margin-bottom: 8px;
+  }
+  .intel-box p:last-child { margin-bottom: 0; }
+  .intel-box .ai-row {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+    margin-bottom: 5px;
+  }
+  .ai-label-tag {
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    min-width: 72px;
+  }
+  .ai-instr { font-size: 10.5px; color: var(--gray-dark); line-height: 1.5; }
+
+  .agent-box {
+    border-left: 3px solid var(--gold);
+    background: rgba(201,162,82,0.05);
+    padding: 16px 18px;
+  }
+  .agent-label {
+    font-size: 7.5px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .agent-box p {
+    font-size: 11px;
+    line-height: 1.65;
+    color: var(--gray-dark);
+  }
+
+  /* ── FILLABLE INPUTS ── */
+  input[type="text"],
+  input[type="number"] {
+    display: block;
+    width: 100%;
+    height: 28px;
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: 0;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--black);
+    padding: 0 8px;
+    -moz-appearance: textfield;
+    appearance: textfield;
+    transition: border-color 0.15s;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+  input[type="text"]:focus,
+  input[type="number"]:focus { outline: none; border-color: var(--gold); }
+
+  input.q-field-box       { height: 28px; }
+  input.q-field-box.tall  { height: 38px; }
+  input.rate-box          { width: 80px; height: 28px; text-align: center; display: inline-block; }
+  input.field-box         { height: 24px; font-size: 10.5px; }
+  input.input-cell        { height: 24px; text-align: right; font-size: 11px; }
+  input.s-box             { width: 36px; height: 22px; text-align: center; font-size: 11px; padding: 0 4px; display: inline-block; }
+
+  input[type="checkbox"].checkbox-sq {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 11px;
+    height: 11px;
+    border: 1px solid var(--gray-light);
+    background: var(--white);
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  input[type="checkbox"].checkbox-sq:checked {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  textarea.takeaway-box {
+    display: block;
+    width: 100%;
+    height: 40px;
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--black);
+    padding: 6px 8px;
+    resize: none;
+    margin-top: 2px;
+  }
+  textarea.takeaway-box:focus { outline: none; border-color: var(--gold); }
+
+  /* ── VOICE BUILDER SPECIFIC ── */
+  textarea.voice-box {
+    display: block;
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--black);
+    padding: 6px 8px;
+    resize: none;
+  }
+  textarea.voice-box:focus { outline: none; border-color: var(--gold); }
+  textarea.voice-box.two-line { height: 44px; }
+  textarea.voice-box.one-line { height: 28px; }
+
+  .voice-item {
+    margin-bottom: 12px;
+  }
+  .voice-label {
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black);
+    margin-bottom: 3px;
+  }
+  .voice-example {
+    font-size: 9px;
+    font-style: italic;
+    color: var(--gray-mid);
+    margin-bottom: 5px;
+  }
+
+  /* ── HOWTO BOX ── */
+  .howto-box {
+    border: 1px solid var(--gold);
+    background: rgba(201,162,82,0.05);
+    padding: 16px 18px;
+    margin-top: 18px;
+  }
+  .howto-label {
+    font-size: 7.5px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .howto-box p {
+    font-size: 11px;
+    line-height: 1.65;
+    color: var(--gray-dark);
+  }
+
+  /* ── AUDIT SECTION ── */
+  .audit-section { margin-bottom: 14px; }
+  .audit-section-head {
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black);
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .audit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 10.5px;
+    color: var(--gray-dark);
+    line-height: 1.45;
+    margin-bottom: 5px;
+  }
+  .audit-notes-label {
+    font-size: 7.5px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    margin: 5px 0 3px;
+  }
+  textarea.audit-notes {
+    display: block;
+    width: 100%;
+    height: 30px;
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    font-family: 'Jost', sans-serif;
+    font-size: 10.5px;
+    font-weight: 300;
+    color: var(--black);
+    padding: 5px 8px;
+    resize: none;
+  }
+  textarea.audit-notes:focus { outline: none; border-color: var(--gold); }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      page-break-after: always;
+      min-height: 100vh;
+    }
+    .calc-table thead tr,
+    .scorecard-table thead tr { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     PAGE 1 — COVER
+════════════════════════════════════════════ -->
+<div class="page">
+  <div class="ph">
+    <span class="pillar-tag">The Top Agent's Playbook · Pillar II: Market Yourself Better</span>
+    <span class="series-tag">Blueprint Series</span>
+  </div>
+
+  <div class="content" style="padding-top:52px;">
+    <div style="font-size:7.5px;font-weight:500;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">Pillar II: Market Yourself Better</div>
+
+    <h1 class="display" style="font-size:80px;margin-bottom:0;">The Identity</h1>
+    <h1 class="display" style="font-size:80px;color:var(--gold);"><em>Blueprint</em></h1>
+
+    <div class="gold-rule" style="width:100%;margin:20px 0;"></div>
+
+    <div class="cover-subtitle">Brand Identity · Blueprint Companion</div>
+
+    <div style="margin: 28px 0 24px;">
+      <div class="quote-text">"Your brand is not your logo. It is the promise people remember when you leave the room."</div>
+    </div>
+
+    <div class="start-box">
+      <div class="start-label">Start Here</div>
+      <p>Begin with the 7 diagnostic questions on page 2. Return to page 3 to complete your Brand Voice Builder. Run the quarterly brand audit on page 4 to align every touchpoint.</p>
+    </div>
+
+    <div class="toc">
+      <div class="toc-item">
+        <span class="toc-num">01</span>
+        <span class="toc-title">The Diagnostic</span>
+        <span class="toc-desc">7 questions that reveal your brand weak spots</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">02</span>
+        <span class="toc-title">Your Brand Voice Builder</span>
+        <span class="toc-desc">One document. Consistent brand identity everywhere.</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">03</span>
+        <span class="toc-title">Your Quarterly Brand Audit</span>
+        <span class="toc-desc">20 minutes, every 90 days</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">04</span>
+        <span class="toc-title">The 90-Day Sprint</span>
+        <span class="toc-desc">Foundation, consistency, evolution</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">05</span>
+        <span class="toc-title">The Bridge</span>
+        <span class="toc-desc">Take this further with your AI Agent Accelerator</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 10px 40px 6px;">
+    <div class="series-line">This Series: Lead Generation · Sales Conversations · Brand Identity · Content Marketing · Business Planning · Operations</div>
+    <div class="series-sub">For solo agents, team leaders, and the operations people who build the systems.</div>
+  </div>
+
+  <div class="pf">
+    <span>Brand Identity Blueprint · Blueprint Series</span>
+    <span>Luxury Presence · Blueprint Series</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 2 — THE DIAGNOSTIC
+════════════════════════════════════════════ -->
+<div class="page">
+  <div class="ph">
+    <span class="pillar-tag">The Top Agent's Playbook · Pillar II: Market Yourself Better</span>
+    <span class="series-tag">Blueprint Series</span>
+  </div>
+
+  <div class="content" style="padding-top:14px;">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">The Diagnostic</span>
+    </div>
+    <div class="sec-underline"></div>
+
+    <!-- Q1 -->
+    <div class="q-block">
+      <div class="q-row">
+        <span class="q-num">Q1</span>
+        <span class="q-text">In one sentence, what do you do differently than every other agent in your market?</span>
+      </div>
+      <div class="q-sub">If you cannot answer this, neither can your clients. "Great service" is not a differentiator — every agent says that. What is specifically, measurably different about working with you?</div>
+      <div class="q-fields">
+        <div class="q-field">
+          <textarea class="voice-box two-line" style="margin-left:0;"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-block">
+      <div class="q-row">
+        <span class="q-num">Q2</span>
+        <span class="q-text">What would your last 3 clients say is the reason they chose you?</span>
+      </div>
+      <div class="q-sub">Not what you think they would say. What they actually said. If you have never asked, that is your first action item — the answer is your real brand.</div>
+      <div class="q-fields">
+        <div class="q-field">
+          <textarea class="voice-box two-line"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-block">
+      <div class="q-row">
+        <span class="q-num">Q3</span>
+        <span class="q-text">Is your Instagram bio, website headline, and elevator pitch saying the same thing?</span>
+      </div>
+      <div class="q-sub">Check all three right now. If they are telling different stories, your brand is confused — and so are your prospects.</div>
+      <div class="q-fields">
+        <div class="q-field">
+          <div class="q-field-label">Instagram Bio:</div>
+          <input type="text" class="q-field-box">
+        </div>
+        <div class="q-field">
+          <div class="q-field-label">Website Headline:</div>
+          <input type="text" class="q-field-box">
+        </div>
+        <div class="q-field">
+          <div class="q-field-label">Elevator Pitch:</div>
+          <input type="text" class="q-field-box">
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-block">
+      <div class="q-row">
+        <span class="q-num">Q4</span>
+        <span class="q-text">When were your professional photos taken, and do they look like you today?</span>
+      </div>
+      <div class="q-sub">Photos older than 18 months are working against you. Your prospects Google you before they call. What they find should look like you right now, not three haircuts ago.</div>
+      <div class="q-fields">
+        <div class="q-field">
+          <div class="q-field-label">Last Photo Date:</div>
+          <input type="text" class="q-field-box">
+        </div>
+        <div class="q-field">
+          <div class="q-field-label">Do They Look Current? (Yes/No):</div>
+          <input type="text" class="q-field-box">
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-block">
+      <div class="q-row">
+        <span class="q-num">Q5</span>
+        <span class="q-text">Can you name your 3 brand pillars — the topics you are known for?</span>
+      </div>
+      <div class="q-sub">Every piece of content should connect to one of your pillars. If you do not have pillars, you do not have a content strategy. You have random posts.</div>
+      <div class="q-fields">
+        <div class="q-field">
+          <div class="q-field-label">Pillar 1:</div>
+          <input type="text" class="q-field-box">
+        </div>
+        <div class="q-field">
+          <div class="q-field-label">Pillar 2:</div>
+          <input type="text" class="q-field-box">
+        </div>
+        <div class="q-field">
+          <div class="q-field-label">Pillar 3:</div>
+          <input type="text" class="q-field-box">
+        </div>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-block">
+      <div class="q-row">
+        <span class="q-num">Q6</span>
+        <span class="q-text">What does your brand voice sound like?</span>
+      </div>
+      <div class="q-sub">Your brand voice should match your actual personality. If your marketing sounds corporate but you are warm and direct in person, that gap is costing you clients.</div>
+      <div class="q-fields">
+        <div class="q-field">
+          <textarea class="voice-box two-line"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-block">
+      <div class="q-row">
+        <span class="q-num">Q7</span>
+        <span class="q-text">If someone Googled your name + city + real estate right now, what would they find?</span>
+      </div>
+      <div class="q-sub">Try it right now. Incognito browser. Your name + city + real estate. Are reviews current? Phone number visible? Does your website convert?</div>
+      <div class="q-fields">
+        <div class="q-field">
+          <textarea class="voice-box one-line"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pf">
+    <span>Brand Identity Blueprint · Blueprint Series</span>
+    <span>Luxury Presence · Blueprint Series</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 3 — BRAND VOICE BUILDER
+════════════════════════════════════════════ -->
+<div class="page">
+  <div class="ph">
+    <span class="pillar-tag">The Top Agent's Playbook · Pillar II: Market Yourself Better</span>
+    <span class="series-tag">Blueprint Series</span>
+  </div>
+
+  <div class="content" style="padding-top:14px;">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">Your Brand Voice Builder</span>
+    </div>
+    <div class="sec-underline"></div>
+
+    <p style="font-size:11.5px;line-height:1.65;color:var(--gray-dark);margin-bottom:18px;">Fill in each element below. Together, they define your brand voice — for social captions, emails, listing descriptions, newsletters, and any AI tool you use. One document. Consistent brand identity everywhere.</p>
+
+    <div class="voice-item">
+      <div class="voice-label">I help...</div>
+      <div class="voice-example">Example: first-time buyers in Austin</div>
+      <textarea class="voice-box two-line"></textarea>
+    </div>
+
+    <div class="voice-item">
+      <div class="voice-label">By providing...</div>
+      <div class="voice-example">Example: calm, data-driven guidance</div>
+      <textarea class="voice-box two-line"></textarea>
+    </div>
+
+    <div class="voice-item">
+      <div class="voice-label">My personality is...</div>
+      <div class="voice-example">Example: warm but direct, never corporate</div>
+      <textarea class="voice-box two-line"></textarea>
+    </div>
+
+    <div class="voice-item">
+      <div class="voice-label">I never sound like...</div>
+      <div class="voice-example">Example: salesy, pushy, or generic</div>
+      <textarea class="voice-box two-line"></textarea>
+    </div>
+
+    <div class="voice-item">
+      <div class="voice-label">My clients describe me as...</div>
+      <div class="voice-example">Example: the one who tells it straight</div>
+      <textarea class="voice-box two-line"></textarea>
+    </div>
+
+    <div class="voice-item">
+      <div class="voice-label">My 3 brand pillars are...</div>
+      <div class="voice-example">Example: market data, neighborhood, family</div>
+      <textarea class="voice-box two-line"></textarea>
+    </div>
+
+    <div class="howto-box">
+      <div class="howto-label">How to Use This Section</div>
+      <p>Fill out every answer completely. When you are done, upload this completed guide to Claude, ChatGPT, or whatever AI tool you use. Your filled-in voice builder becomes your permanent brand brief — any AI you work with will instantly understand your voice, your pillars, and your position.</p>
+    </div>
+  </div>
+
+  <div class="pf">
+    <span>Brand Identity Blueprint · Blueprint Series</span>
+    <span>Luxury Presence · Blueprint Series</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 4 — QUARTERLY BRAND AUDIT
+════════════════════════════════════════════ -->
+<div class="page">
+  <div class="ph">
+    <span class="pillar-tag">The Top Agent's Playbook · Pillar II: Market Yourself Better</span>
+    <span class="series-tag">Blueprint Series</span>
+  </div>
+
+  <div class="content" style="padding-top:14px;">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">Your Quarterly Brand Audit</span>
+    </div>
+    <div class="sec-underline"></div>
+
+    <p style="font-size:11.5px;line-height:1.65;color:var(--gray-dark);margin-bottom:16px;">Run this audit every 90 days. It takes 20 minutes and keeps your brand from going stale. Check each item. Note what needs to change. Date it.</p>
+
+    <!-- GOOGLE TEST -->
+    <div class="audit-section">
+      <div class="audit-section-head">Google Test</div>
+      <div class="audit-item">
+        <input type="checkbox" class="checkbox-sq">
+        <span>Search your name + city + real estate. Are you on page 1?</span>
+      </div>
+      <div class="audit-item">
+        <input type="checkbox" class="checkbox-sq">
+        <span>Are your reviews current — posted within the last 6 months?</span>
+      </div>
+      <div class="audit-item">
+        <input type="checkbox" class="checkbox-sq">
+        <span>Does your Google Business profile match your current niche and contact info?</span>
+      </div>
+      <div class="audit-notes-label">Notes:</div>
+      <textarea class="audit-notes"></textarea>
+    </div>
+
+    <!-- WEBSITE -->
+    <div class="audit-section">
+      <div class="audit-section-head">Website</div>
+      <div class="audit-item">
+        <input type="checkbox" class="checkbox-sq">
+        <span>Is your phone number visible within 5 seconds of landing on your homepage?</span>
+      </div>
+      <div class="audit-item">
+        <input type="checkbox" class="checkbox-sq">
+        <span>Does your hero headline match your UVP from the Brand Voice Builder?</span>
+      </div>
+      <div class="audit-item">
+        <input type="checkbox" class="checkbox-sq">
+        <span>Is the site mobile-friendly? Test on your actual phone right now.</span>
+      </div>
+      <div class="audit-notes-label">Notes:</div>
+      <textarea class="audit-notes"></textarea>
+    </div>
+
+    <!-- SOCIAL BIOS -->
+    <div class="audit-section">
+      <div class="audit-section-head">Social Bios</div>
+      <div class="audit-item">
+        <input type="checkbox" class="checkbox-sq">
+        <span>Are all platforms (Instagram, Facebook, LinkedIn) saying the same thing?</span>
+      </div>
+      <div class="audit-item">
+        <input type="checkbox" class="checkbox-sq">
+        <span>Do they reflect your current niche and brand pillars?</span>
+      </div>
+      <div class="audit-notes-label">Notes:</div>
+      <textarea class="audit-notes"></textarea>
+    </div>
+
+    <!-- REVIEWS -->
+    <div class="audit-section">
+      <div class="audit-section-head">Reviews</div>
+      <div class="audit-item">
+        <input type="checkbox" class="checkbox-sq">
+        <span>How recent is your latest review? (Under 6 months = good. Over 12 = urgent.)</span>
+      </div>
+      <div class="audit-item">
+        <input type="checkbox" class="checkbox-sq">
+        <span>Do the reviews mention what you want to be known for?</span>
+      </div>
+      <div class="audit-notes-label">Notes:</div>
+      <textarea class="audit-notes"></textarea>
+    </div>
+
+    <!-- VISUAL IDENTITY -->
+    <div class="audit-section">
+      <div class="audit-section-head">Visual Identity</div>
+      <div class="audit-item">
+        <input type="checkbox" class="checkbox-sq">
+        <span>Are your photos current and consistent across all platforms?</span>
+      </div>
+      <div class="audit-item">
+        <input type="checkbox" class="checkbox-sq">
+        <span>Is your branding consistent: business cards, social, email signature, website?</span>
+      </div>
+      <div class="audit-notes-label">Notes:</div>
+      <textarea class="audit-notes"></textarea>
+    </div>
+
+    <!-- LEAD CAPTURE -->
+    <div class="audit-section">
+      <div class="audit-section-head">Lead Capture</div>
+      <div class="audit-item">
+        <input type="checkbox" class="checkbox-sq">
+        <span>Does your website have a clear call-to-action that is working?</span>
+      </div>
+      <div class="audit-item">
+        <input type="checkbox" class="checkbox-sq">
+        <span>Do you know where a lead goes after they submit a form on your site?</span>
+      </div>
+      <div class="audit-notes-label">Notes:</div>
+      <textarea class="audit-notes"></textarea>
+    </div>
+
+    <div class="team-box">
+      <div class="team-label">For Operations People</div>
+      <p>Build this audit as a quarterly recurring task in your team project management tool. The AI Agent Accelerator includes team-specific versions and delegation templates.</p>
+    </div>
+  </div>
+
+  <div class="pf">
+    <span>Brand Identity Blueprint · Blueprint Series</span>
+    <span>Luxury Presence · Blueprint Series</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 5 — 90-DAY SPRINT
+════════════════════════════════════════════ -->
+<div class="page">
+  <div class="ph">
+    <span class="pillar-tag">The Top Agent's Playbook · Pillar II: Market Yourself Better</span>
+    <span class="series-tag">Blueprint Series</span>
+  </div>
+
+  <div class="content" style="padding-top:14px;">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">The 90-Day Sprint</span>
+    </div>
+    <div class="sec-underline"></div>
+
+    <div class="sprint-intro">Your brand is not a one-time project. It is a living system you return to quarterly. This sprint builds the foundation and establishes the rhythm.</div>
+
+    <!-- Phase 1 -->
+    <div class="phase-head">
+      <span class="phase-name">Phase 1: Foundation</span>
+      <span class="phase-weeks">Weeks 1–4</span>
+    </div>
+    <div class="phase-sub">Define who you are and how you show up. Do the work before you try to look consistent.</div>
+    <ul class="checklist">
+      <li>Complete the Brand Voice Builder on page 3 — every field, no skipping</li>
+      <li>Call or text your last 3 clients and ask: "Why did you choose me?" Write down what they say.</li>
+      <li>Update your Instagram bio to match your UVP from the Brand Voice Builder</li>
+      <li>Schedule professional photos if yours are older than 18 months</li>
+      <li>Run the Google test from Q7 and note the top 3 things that need to change</li>
+    </ul>
+    <div class="by-day">By Day 30:</div>
+    <div class="by-day-text">You have a brand voice document and updated social profiles.</div>
+    <div class="running-behind">Running behind? Just update your Instagram bio. One change. That is a win.</div>
+
+    <div class="phase-divider"></div>
+
+    <!-- Phase 2 -->
+    <div class="phase-head">
+      <span class="phase-name">Phase 2: Consistency</span>
+      <span class="phase-weeks">Weeks 5–8</span>
+    </div>
+    <div class="phase-sub">Align every touchpoint to the same story.</div>
+    <ul class="checklist">
+      <li>Update your website headline to match your UVP</li>
+      <li>Create or update your email signature with current branding</li>
+      <li>Run the quarterly brand audit checklist on page 4 for the first time</li>
+      <li>Save your completed brand voice document to your notes app and CRM for reference</li>
+      <li>Create a content capture shot list for your next 3 listing appointments</li>
+    </ul>
+    <div class="by-day">By Day 60:</div>
+    <div class="by-day-text">Every platform tells the same story. Your brand identity is defined and in use.</div>
+    <div class="running-behind">Running behind? Fix the one platform your best prospects use most. Start there.</div>
+
+    <div class="phase-divider"></div>
+
+    <!-- Phase 3 -->
+    <div class="phase-head">
+      <span class="phase-name">Phase 3: Evolution</span>
+      <span class="phase-weeks">Weeks 9–12</span>
+    </div>
+    <div class="phase-sub">Make the brand a system, not a project.</div>
+    <ul class="checklist">
+      <li>Schedule your next quarterly brand audit on your calendar — 90 days from today</li>
+      <li>Review your brand pillars: are they still accurate and relevant?</li>
+      <li>Find the AI Agent Accelerator in the Presence™ Community and start a brand conversation</li>
+      <li>Share your brand voice document with anyone who creates content for you</li>
+      <li>Connect your brand outputs to the Content Marketing Blueprint (Blueprint 04)</li>
+    </ul>
+    <div class="by-day">By Day 90:</div>
+    <div class="by-day-text">Your brand is a system with a quarterly rhythm, not a project you finished once.</div>
+    <div class="running-behind">Running behind? Your brand is already better than it was 90 days ago. Document what you have and keep going.</div>
+
+    <!-- Scorecard -->
+    <div class="scorecard-label">Weekly Scorecard</div>
+    <table class="scorecard-table">
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Target</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Brand audit items completed</td>
+          <td class="benchmark">Quarterly</td>
+        </tr>
+        <tr>
+          <td>Platforms aligned to UVP</td>
+          <td><input type="text" class="s-box" style="width:80px;"> <span class="benchmark">All = 100%</span></td>
+        </tr>
+        <tr>
+          <td>Photos updated or scheduled</td>
+          <td class="benchmark">Within 90 days</td>
+        </tr>
+        <tr>
+          <td>Brand identity defined &amp; in use</td>
+          <td><input type="text" class="s-box" style="width:60px;"> <span class="benchmark">Yes/No</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top:10px;">
+      <div class="takeaway-label">My one takeaway from this guide:</div>
+      <textarea class="takeaway-box"></textarea>
+    </div>
+  </div>
+
+  <div class="pf">
+    <span>Brand Identity Blueprint · Blueprint Series</span>
+    <span>Luxury Presence · Blueprint Series</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 6 — THE BRIDGE
+════════════════════════════════════════════ -->
+<div class="page">
+  <div class="ph">
+    <span class="pillar-tag">The Top Agent's Playbook · Pillar II: Market Yourself Better</span>
+    <span class="series-tag">Blueprint Series</span>
+  </div>
+
+  <div class="content" style="padding-top:36px;">
+    <div style="font-size:9px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--gray-mid);margin-bottom:18px;">05 &nbsp; The Bridge</div>
+
+    <div class="bridge-headline">This guide gave you</div>
+    <div class="bridge-headline" style="font-style:italic;font-weight:300;color:var(--gold);">the framework.</div>
+    <div style="height:1px;"></div>
+    <div class="bridge-subhead">The AI Agent Accelerator makes it personal.</div>
+
+    <div class="bridge-body">What you are holding is the foundation. But a document cannot ask follow-up questions, adapt when your market shifts, or push back when your positioning is too safe. That is what the AI Agent Accelerator does inside the Presence™ Community.</div>
+
+    <div class="inside-label">Inside the AI Agent Accelerator</div>
+
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="f-title">UVP + Niche Finder</div>
+        <div class="f-body">Diagnostic questions in, copy-paste outputs out. Instagram bio, elevator pitch, website headline, about-me paragraph. Ready to use in 15 minutes.</div>
+      </div>
+      <div class="feature-item">
+        <div class="f-title">Quarterly Audit</div>
+        <div class="f-body">Simulates a prospect trying to find you. Checks Google, website, reviews, social. Outputs a prioritized fix-it list.</div>
+      </div>
+      <div class="feature-item">
+        <div class="f-title">Shot List Generator</div>
+        <div class="f-body">Based on your brand pillars, generates exactly what to capture at your next listing, open house, or closing.</div>
+      </div>
+      <div class="feature-item">
+        <div class="f-title">Brand Voice Builder</div>
+        <div class="f-body">Your brand pillars and voice document built from your answers in this guide. Upload to your AI tool and everything it generates sounds like you.</div>
+      </div>
+      <div class="feature-item">
+        <div class="f-title">Level-Up Mode</div>
+        <div class="f-body">Pivoting to luxury? Joining a team? New market? Same framework, new inputs, updated brand outputs.</div>
+      </div>
+      <div class="feature-item">
+        <div class="f-title">Competitor Analysis</div>
+        <div class="f-body">How does your brand compare to the top 3 agents in your zip code? Find the gap and own it.</div>
+      </div>
+    </div>
+
+    <div class="intel-box">
+      <div class="intel-label">Turn This Guide Into Your AI Intelligence File</div>
+      <p>Fill out every field in this guide. The more complete and honest your answers, the more powerful it becomes. When you are done, this document is your brand intelligence file — upload it to whatever AI tool you use and it will instantly understand your voice, your pillars, and your position. No re-explaining yourself. No starting from scratch.</p>
+      <div class="ai-row">
+        <span class="ai-label-tag">Claude:</span>
+        <span class="ai-instr">Create a Project → upload this PDF as a reference file. Every conversation in that Project automatically has your brand context.</span>
+      </div>
+      <div class="ai-row">
+        <span class="ai-label-tag">ChatGPT:</span>
+        <span class="ai-instr">Attach this PDF directly to any conversation, or add it to a Custom GPT's knowledge base.</span>
+      </div>
+      <div class="ai-row">
+        <span class="ai-label-tag">Any AI Tool:</span>
+        <span class="ai-instr">Look for a "knowledge," "memory," or "reference files" section. Upload this guide there. Done.</span>
+      </div>
+    </div>
+
+    <div class="agent-box">
+      <div class="agent-label">Your AI Agent Accelerator Is in the Presence™ Community</div>
+      <p>Already trained on everything in this guide. Find the AI Agent Accelerator in this post — bring your completed answers and it will know exactly where to push you.</p>
+    </div>
+  </div>
+
+  <div class="pf">
+    <span>Brand Identity Blueprint · Blueprint Series</span>
+    <span>Luxury Presence · Blueprint Series</span>
+  </div>
+</div>
+
+</body>
+</html>

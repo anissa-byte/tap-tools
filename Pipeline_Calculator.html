@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Source Calculator — The Pipeline Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream:       #F5F0E8;
+    --cream-dark:  #E8E2D6;
+    --gold:        #C9A252;
+    --black:       #1A1A1A;
+    --gray-dark:   #555555;
+    --gray-mid:    #848484;
+    --gray-light:  #C4C4C4;
+    --white:       #FFFFFF;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--black);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .doc-header {
+    background: var(--black);
+    padding: 14px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .doc-header .brand {
+    color: var(--white);
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .doc-header .series {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 56px 48px 40px;
+  }
+  .pillar-label {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--black);
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+  }
+  .hero-sub {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--gray-mid);
+    margin-top: 14px;
+    text-transform: uppercase;
+  }
+  .gold-rule {
+    height: 1px;
+    background: var(--gold);
+    width: 64px;
+    margin-top: 20px;
+  }
+
+  /* ── INTRO ── */
+  .intro {
+    padding: 24px 48px 32px;
+    max-width: 760px;
+  }
+  .intro p {
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--gray-dark);
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    padding: 0 48px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .section-num {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .section-name {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--black);
+    text-transform: uppercase;
+  }
+
+  /* ── TABLE ── */
+  .table-wrap {
+    padding: 0 48px 12px;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  thead tr { background: var(--black); }
+  thead th {
+    padding: 11px 14px;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  thead th:first-child { color: var(--white); }
+
+  tbody tr {
+    border-bottom: 1px solid var(--cream-dark);
+    transition: background 0.15s;
+  }
+  tbody tr:hover { background: rgba(201,162,82,0.05); }
+  tbody tr.best-row { background: rgba(201,162,82,0.09) !important; }
+
+  tbody td {
+    padding: 10px 14px;
+    font-size: 13px;
+    vertical-align: middle;
+  }
+  tbody td.source-td {
+    min-width: 160px;
+    font-weight: 400;
+  }
+  tbody tr.best-row td.source-td::after {
+    content: ' ★';
+    color: var(--gold);
+    font-size: 10px;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    background: transparent;
+    border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--black);
+    padding: 0;
+  }
+  input[type="text"]::placeholder { color: var(--gray-light); }
+  input[type="text"]:focus { outline: none; }
+
+  input[type="number"] {
+    width: 100%;
+    padding: 7px 10px;
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: 2px;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--black);
+    text-align: right;
+    -moz-appearance: textfield;
+    appearance: textfield;
+    transition: border-color 0.2s;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+  input[type="number"]:focus { outline: none; border-color: var(--gold); }
+
+  .cost-cell {
+    font-size: 14px;
+    font-weight: 400;
+    text-align: right;
+    padding-right: 18px;
+    min-width: 110px;
+    color: var(--gray-mid);
+    white-space: nowrap;
+  }
+  .cost-cell.active { color: var(--black); font-weight: 500; }
+  .cost-cell.best   { color: var(--gold);  font-weight: 600; }
+
+  /* ── ADD ROW ── */
+  .add-btn-wrap { padding: 14px 48px 40px; }
+  .add-btn {
+    background: none;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 8px 22px;
+    font-family: 'Jost', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .add-btn:hover { background: var(--gold); color: var(--white); }
+
+  /* ── SUMMARY ── */
+  .summary {
+    margin: 0 48px 40px;
+    background: var(--black);
+    padding: 32px 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .summary-item .s-label {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .summary-item .s-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1;
+    word-break: break-word;
+  }
+  .summary-item .s-sub {
+    font-size: 11px;
+    color: var(--gray-mid);
+    margin-top: 6px;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    margin: 0 48px 40px;
+    border-left: 3px solid var(--gold);
+    padding: 20px 24px;
+    background: rgba(201,162,82,0.05);
+  }
+  .callout-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .callout p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--gray-dark);
+  }
+
+  /* ── FOOTER ── */
+  .doc-footer {
+    border-top: 1px solid var(--cream-dark);
+    padding: 14px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+  }
+  .doc-footer span {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+  }
+
+  @media print {
+    .doc-header, .summary { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .add-btn-wrap { display: none; }
+    input[type="number"] { border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <span class="brand">The Top Agent's Playbook · The Pipeline Blueprint</span>
+  <span class="series">Blueprint Series · Lead Generation</span>
+</div>
+
+<div class="hero">
+  <div class="pillar-label">Pillar I: Get More Leads</div>
+  <h1>Lead Source <em>Calculator</em></h1>
+  <div class="hero-sub">Lead Generation · Companion Tool · The Pipeline Blueprint</div>
+  <div class="gold-rule"></div>
+</div>
+
+<div class="intro">
+  <p>Every lead source has a different cost, conversion rate, and timeline to close. Enter your numbers below. Leave any field blank if you don't have it yet — you will find it. When you run these numbers, you will almost always find one or two sources doing the heavy lifting, and the rest are expensive noise.</p>
+</div>
+
+<div class="section-label">
+  <span class="section-num">02</span>
+  <span class="section-name">Your Lead Source Calculator</span>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Source</th>
+        <th>Monthly Cost ($)</th>
+        <th>Leads / Mo</th>
+        <th>Appts / Mo</th>
+        <th>Deals / Yr</th>
+        <th style="text-align:right;padding-right:18px;">Cost / Deal</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+</div>
+
+<div class="add-btn-wrap">
+  <button class="add-btn" onclick="addRow()">+ Add Source</button>
+</div>
+
+<div class="summary">
+  <div class="summary-item">
+    <div class="s-label">Best ROI Source</div>
+    <div class="s-value" id="bestSource">—</div>
+    <div class="s-sub" id="bestCost"></div>
+  </div>
+  <div class="summary-item">
+    <div class="s-label">Total Monthly Cost</div>
+    <div class="s-value" id="totalCost">$0</div>
+    <div class="s-sub">across all tracked sources</div>
+  </div>
+  <div class="summary-item">
+    <div class="s-label">Total Annual Deals</div>
+    <div class="s-value" id="totalDeals">0</div>
+    <div class="s-sub">from tracked sources</div>
+  </div>
+</div>
+
+<div class="callout">
+  <div class="callout-label">What to do with this</div>
+  <p>Sort by Cost / Deal. The source with the lowest cost per deal is your foundation — double your time and investment there first. Any source running 3–5× your best source's cost is a candidate for cutting or restructuring. Bring these numbers to Blueprint 05 (The CEO Blueprint) to map your lead source mix against your annual GCI target.</p>
+</div>
+
+<div class="doc-footer">
+  <span>Lead Generation Blueprint · The Pipeline Blueprint</span>
+  <span>Luxury Presence · Blueprint Series</span>
+</div>
+
+<script>
+const DEFAULTS = [
+  'SOI / Referrals',
+  'Open Houses',
+  'Online Leads (Zillow, etc.)',
+  'Expired / FSBO',
+  'Geographic Farm',
+  ''
+];
+
+const tbody = document.getElementById('tbody');
+
+function addRow(name) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="source-td">
+      <input type="text" class="src-name" value="${name || ''}" placeholder="Source name" oninput="recalc()">
+    </td>
+    <td><input type="number" class="c-cost" placeholder="0" min="0" oninput="recalc()"></td>
+    <td><input type="number" class="c-leads" placeholder="0" min="0" oninput="recalc()"></td>
+    <td><input type="number" class="c-appts" placeholder="0" min="0" oninput="recalc()"></td>
+    <td><input type="number" class="c-deals" placeholder="0" min="0" step="0.5" oninput="recalc()"></td>
+    <td class="cost-cell">—</td>
+  `;
+  tbody.appendChild(tr);
+}
+
+DEFAULTS.forEach(addRow);
+
+function recalc() {
+  const rows = Array.from(tbody.querySelectorAll('tr'));
+  let totalCost = 0, totalDeals = 0;
+  const results = [];
+
+  rows.forEach(row => {
+    const cost   = parseFloat(row.querySelector('.c-cost')?.value)  || 0;
+    const deals  = parseFloat(row.querySelector('.c-deals')?.value) || 0;
+    const name   = row.querySelector('.src-name')?.value?.trim() || 'Unnamed';
+    const cell   = row.querySelector('.cost-cell');
+
+    totalCost  += cost;
+    totalDeals += deals;
+    row.classList.remove('best-row');
+    cell.className = 'cost-cell';
+
+    if (deals > 0) {
+      const cpd = (cost * 12) / deals;
+      cell.textContent = '$' + Math.round(cpd).toLocaleString();
+      cell.classList.add('active');
+      results.push({ row, name, cpd });
+    } else {
+      cell.textContent = '—';
+    }
+  });
+
+  if (results.length) {
+    const best = results.reduce((a, b) => a.cpd < b.cpd ? a : b);
+    best.row.classList.add('best-row');
+    best.row.querySelector('.cost-cell').className = 'cost-cell best';
+    document.getElementById('bestSource').textContent = best.name;
+    document.getElementById('bestCost').textContent   = '$' + Math.round(best.cpd).toLocaleString() + ' per deal';
+  } else {
+    document.getElementById('bestSource').textContent = '—';
+    document.getElementById('bestCost').textContent   = '';
+  }
+
+  document.getElementById('totalCost').textContent  = '$' + Math.round(totalCost).toLocaleString();
+  document.getElementById('totalDeals').textContent = (Math.round(totalDeals * 10) / 10).toString();
+}
+</script>
+</body>
+</html>
